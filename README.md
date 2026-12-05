@@ -156,7 +156,7 @@ loads anything from the internet.
 
 - **Icons:** the task-symbol icons are [Lucide](https://lucide.dev)'s, the same set Obsidian uses.
   The bare `?`, `!` and `i` marks are drawn after Lucide's. Lucide is under the ISC licence, and some of
-  its icons come from Feather under MIT. Both notices are in [LICENSE](LICENSE).
+  its icons come from Feather under MIT. Both notices are in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 - **Symbol set:** follows the alternate checkboxes of the [Minimal](https://github.com/kepano/obsidian-minimal)
   theme by Steph Ango. No code is taken from it.
 - **Inspiration:** the idea of a colour per heading level and a look for each element came from the
