@@ -1,6 +1,10 @@
 /* ==========================================================================
-   Brewin — a warm theme for Obsidian, Ember palette
+   Brewin — a command-line theme for Obsidian, Ember palette
    ==========================================================================
+   A terminal look: one monospace font for everything, black in dark mode
+   and parchment in light, square corners, a block cursor, headings that
+   show their # level, and > prompts for bullets. The colours stay Ember's.
+
    Every markdown element has its own look:
      headings  H1 amber → H2 coral → H3 gold → H4 sage → H5 mauve → H6 stone,
                each a step smaller and lighter, H6 in small capitals
@@ -15,31 +19,64 @@
    palette onto Obsidian's variables once, for both. Change a colour in 1 or 2
    and it changes everywhere it is used.
 
-   Scope: inside notes, plus the accent colour (buttons, toggles, Brewin
-   plugins). Sidebars, dialogs and settings keep Obsidian's own layout, which
-   already works on a phone. Fonts are each device's own; nothing is bundled.
+   Scope: inside notes, plus the accent colour, the font and the corners
+   everywhere. Sidebars, dialogs and settings keep Obsidian's own layout,
+   which already works on a phone. The font is each device's own monospace
+   (section 0); nothing is bundled or downloaded.
    ========================================================================== */
 
-/* ── 1 · Dark: warm black and parchment ─────────────────────────────────── */
+/* ── 0 · The terminal: one monospace font, square corners ───────────────── */
+/* The device's own monospace: SF Mono on Apple devices, Cascadia or Consolas on Windows, whatever
+   coding font is installed on Linux. A font chosen in Settings → Appearance still wins over these. */
+body {
+  --brewin-mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Code", "Source Code Pro", Menlo, Consolas, "Liberation Mono", "Noto Sans Mono", monospace;
+  --font-text-theme: var(--brewin-mono);
+  --font-interface-theme: var(--brewin-mono);
+  --font-monospace-theme: var(--brewin-mono);
+
+  /* Eighty columns, as a terminal has. Obsidian's "Readable line length" switch still decides. */
+  --file-line-width: 80ch;
+
+  --radius-s: 0;
+  --radius-m: 0;
+  --radius-l: 0;
+  --radius-xl: 0;
+  --button-radius: 0;
+  --input-radius: 0;
+  --checkbox-radius: 0;
+  --tag-radius: 0;
+  --callout-radius: 0;
+  --code-radius: 0;
+  --modal-radius: 0;
+  --tab-radius: 0;
+  --tab-radius-active: 0;
+  --clickable-icon-radius: 0;
+  --toggle-radius: 0;
+  --toggle-thumb-radius: 0;
+  --slider-thumb-radius: 0;
+  --embed-block-radius: 0;
+}
+
+/* ── 1 · Dark: black, with parchment text ───────────────────────────────── */
 .theme-dark {
-  --color-base-00: #1f1b18;   /* page */
-  --color-base-05: #221e1a;
-  --color-base-10: #25201c;
-  --color-base-20: #2a2420;   /* sidebars */
-  --color-base-25: #302924;
-  --color-base-30: #3a322b;   /* borders */
-  --color-base-35: #463c34;
-  --color-base-40: #5a4f45;
-  --color-base-50: #7a6e62;   /* faint text */
-  --color-base-60: #a0958a;
+  --color-base-00: #000000;   /* page: black */
+  --color-base-05: #070707;
+  --color-base-10: #0b0b0b;
+  --color-base-20: #111111;   /* sidebars, a shade off black so the panels still part */
+  --color-base-25: #181818;
+  --color-base-30: #2a2a2a;   /* borders */
+  --color-base-35: #363636;
+  --color-base-40: #4a4a4a;
+  --color-base-50: #7d7d7d;   /* faint text */
+  --color-base-60: #a0a0a0;
   --color-base-70: #bfb3a5;   /* muted text */
-  --color-base-100: #e6dccf;  /* text */
+  --color-base-100: #e6dccf;  /* text: parchment */
 
   /* Accent: amber. Dark text on it; white on amber is unreadable. */
   --accent-h: 28;
   --accent-s: 83%;
   --accent-l: 65%;
-  --text-on-accent: #1f1b18;
+  --text-on-accent: #000000;
   --text-on-accent-inverted: #ffffff;
 
   /* Meaning colours (callouts, plugin states): warmer, still plainly red, green, blue… */
@@ -61,8 +98,8 @@
   --ember-bold: #f2c38b;       /* honey */
   --ember-italic: #b5c58a;     /* olive */
   --ember-code: #8fd3c1;       /* mint */
-  --ember-code-bg: #2c2521;
-  --ember-block-bg: #181512;
+  --ember-code-bg: #161616;
+  --ember-block-bg: #0c0c0c;
   --ember-block-text: #ddd2c4;
   --ember-link: #ef8a6f;
   --ember-link-hover: #f7ab94;
@@ -72,27 +109,28 @@
   --ember-wash: rgba(240, 163, 94, 0.3);
 }
 
-/* ── 2 · Light: paper and ink ───────────────────────────────────────────── */
+/* ── 2 · Light: parchment and ink ───────────────────────────────────────── */
+/* Every text colour here is at least 4.5:1 on the parchment page. */
 .theme-light {
-  --color-base-00: #fbf7f0;
-  --color-base-05: #f8f3eb;
-  --color-base-10: #f6f0e7;
-  --color-base-20: #f1ebe1;
-  --color-base-25: #ebe3d6;
-  --color-base-30: #e2d8c9;
-  --color-base-35: #d8ccbb;
-  --color-base-40: #c2b5a3;
-  --color-base-50: #a89a89;
-  --color-base-60: #75695d;
-  --color-base-70: #5f5449;
-  --color-base-100: #2b241e;
+  --color-base-00: #e8dcc4;   /* page: parchment */
+  --color-base-05: #e4d7be;
+  --color-base-10: #e1d3b9;
+  --color-base-20: #ddcfb3;   /* sidebars */
+  --color-base-25: #d6c7aa;
+  --color-base-30: #c4b393;   /* borders */
+  --color-base-35: #b8a684;
+  --color-base-40: #a39072;
+  --color-base-50: #8a7658;   /* faint text */
+  --color-base-60: #75634b;
+  --color-base-70: #6b5a45;   /* muted text */
+  --color-base-100: #2a2118;  /* text: brown-black ink */
 
   /* Accent: burnt amber, dark enough for white text. */
   --accent-h: 26;
   --accent-s: 84%;
-  --accent-l: 36%;
+  --accent-l: 32%;
   --text-on-accent: #ffffff;
-  --text-on-accent-inverted: #2b241e;
+  --text-on-accent-inverted: #2a2118;
 
   --color-red: #d63b30;      --color-red-rgb: 214, 59, 48;
   --color-orange: #d9700a;   --color-orange-rgb: 217, 112, 10;
@@ -103,23 +141,23 @@
   --color-purple: #7a52d6;   --color-purple-rgb: 122, 82, 214;
   --color-pink: #c63f7f;     --color-pink-rgb: 198, 63, 127;
 
-  --ember-h1: #b25a0c;
-  --ember-h2: #b23f2c;
-  --ember-h3: #8a6510;
-  --ember-h4: #4b7a2a;
-  --ember-h5: #8a4aa6;
-  --ember-h6: #6f655a;
+  --ember-h1: #904808;
+  --ember-h2: #a93b29;
+  --ember-h3: #7c5a0e;
+  --ember-h4: #3f6723;
+  --ember-h5: #83469d;
+  --ember-h6: #635a50;
   --ember-bold: #8f4a0e;
-  --ember-italic: #5c6b1f;
-  --ember-code: #1d6e5f;
-  --ember-code-bg: #efe7da;
-  --ember-block-bg: #f3ece1;
-  --ember-block-text: #3a3129;
-  --ember-link: #b8452c;
-  --ember-link-hover: #8f3018;
-  --ember-tag: #a83f5c;
+  --ember-italic: #57651d;
+  --ember-code: #1b685a;
+  --ember-code-bg: #ddcfb2;
+  --ember-block-bg: #dfd2b8;
+  --ember-block-text: #2f251b;
+  --ember-link: #a53d26;
+  --ember-link-hover: #7d2a14;
+  --ember-tag: #9f3b57;
   --ember-quote: #4a4037;
-  --ember-tick: #4b7a2a;
+  --ember-tick: #3f6723;
   --ember-wash: rgba(240, 163, 94, 0.38);
 }
 
@@ -153,8 +191,6 @@
   --h4-line-height: 1.35;
   --h5-line-height: 1.4;
   --h6-line-height: 1.4;
-  --h1-letter-spacing: -0.02em;
-  --h2-letter-spacing: -0.015em;
   --h6-variant: small-caps;
   --h6-letter-spacing: 0.06em;
 
@@ -172,7 +208,7 @@
   --code-background: var(--ember-code-bg);
   --code-border-color: var(--background-modifier-border);
   --code-border-width: 1px;
-  --code-radius: 5px;
+  --code-radius: 0;
   --code-comment: var(--text-faint);
   --code-function: var(--ember-h3);
   --code-keyword: var(--ember-h2);
@@ -202,7 +238,7 @@
   --text-highlight-bg: var(--ember-wash);
 
   --blockquote-border-color: var(--ember-h3);
-  --blockquote-border-thickness: 3px;
+  --blockquote-border-thickness: 1px;
   --blockquote-color: var(--ember-quote);
   --blockquote-background-color: color-mix(in srgb, var(--ember-h3) 7%, transparent);
 
@@ -230,15 +266,15 @@
   --callout-border-opacity: 0.8;
 }
 
-/* Phones: Obsidian swaps in pure black pages (and pure black text in light mode) and its own tag
-   background. Keep the warm palette on every device. */
+/* Phones: Obsidian swaps in its own page shades (and pure black text in light mode) and its own tag
+   background. Keep the theme's on every device. */
 .is-mobile.theme-dark {
-  --color-base-00: #1f1b18;
-  --color-base-10: #25201c;
-  --color-base-20: #2a2420;
+  --color-base-00: #000000;
+  --color-base-10: #0b0b0b;
+  --color-base-20: #111111;
 }
 .is-mobile.theme-light {
-  --color-base-100: #2b241e;
+  --color-base-100: #2a2118;
 }
 .is-mobile.theme-dark,
 .is-mobile.theme-light {
@@ -265,7 +301,7 @@
   --code-normal: var(--ember-block-text);
 }
 .markdown-rendered pre {
-  border-radius: 8px;
+  border-radius: 0;
 }
 
 /* ~~Struck~~ text fades, and the line through it is coral. */
@@ -290,10 +326,10 @@
   text-decoration-color: currentColor;
 }
 
-/* ==Highlights== get soft corners. */
+/* ==Highlights== are square, like a terminal's selection. */
 .markdown-rendered mark,
 .cm-s-obsidian span.cm-highlight {
-  border-radius: 3px;
+  border-radius: 0;
 }
 
 /* Rules fade out at both ends. */
@@ -554,3 +590,52 @@ ul > li.task-list-item[data-task="-"],
   text-decoration: line-through;
   text-decoration-color: color-mix(in srgb, var(--ember-h2) 75%, transparent);
 }
+
+/* ── 6 · Terminal touches ───────────────────────────────────────────────── */
+
+/* A block cursor in the accent colour, where the device can draw one (others keep the thin line). */
+.markdown-source-view.mod-cm6 .cm-content,
+.inline-title {
+  caret-shape: block;
+}
+
+/* Headings show their level, dimmed: "# ", "## " …, as in the file itself. In Live Preview only
+   on lines the cursor isn't on; there the real marks are showing already. */
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6)::before,
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-header:not(.cm-active)::before {
+  color: var(--text-faint);
+  font-weight: 400;
+  font-variant: normal;
+  letter-spacing: 0;
+}
+.markdown-rendered h1::before,
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-header-1:not(.cm-active)::before { content: "# "; }
+.markdown-rendered h2::before,
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-header-2:not(.cm-active)::before { content: "## "; }
+.markdown-rendered h3::before,
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-header-3:not(.cm-active)::before { content: "### "; }
+.markdown-rendered h4::before,
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-header-4:not(.cm-active)::before { content: "#### "; }
+.markdown-rendered h5::before,
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-header-5:not(.cm-active)::before { content: "##### "; }
+.markdown-rendered h6::before,
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-header-6:not(.cm-active)::before { content: "###### "; }
+
+/* Bullets are > prompts, in the bullet colour. */
+.list-bullet::after {
+  content: ">";
+  width: auto;
+  height: auto;
+  background-color: transparent;
+  border-radius: 0;
+  color: var(--list-marker-color);
+  font-family: var(--brewin-mono);
+  font-weight: 700;
+  line-height: 1;
+}
+.markdown-rendered ul > li::marker {
+  content: "> ";
+  color: var(--list-marker-color);
+  font-weight: 700;
+}
+

@@ -1,12 +1,28 @@
 # Brewin
 
-A warm theme for Obsidian. Its palette, **Ember**, comes in dark and light, and every markdown element
-has a look of its own: a colour per heading level, honey bold, olive italics, mint code, coral links,
-rose tags, and task boxes that hold 20 symbols besides the tick.
+A command-line theme for Obsidian. Everything is set in a monospace font, dark mode is **black** and
+light mode is **parchment**, corners are square, the cursor is a block, headings show their `#` level
+and bullets are `>` prompts. Its palette, **Ember**, gives every markdown element a look of its own: a
+colour per heading level, honey bold, olive italics, mint code, coral links, rose tags, and task boxes
+that hold 20 symbols besides the tick.
 
-It changes what is **inside notes**, plus the accent colour (buttons, toggles). Sidebars, dialogs and
-settings keep Obsidian's own layout, which already works on a phone. Fonts are each device's own;
-nothing is downloaded or bundled.
+It changes what is **inside notes**, plus the accent colour, the font and the corners everywhere.
+Sidebars, dialogs and settings keep Obsidian's own layout, which already works on a phone.
+
+## The terminal
+
+- **One monospace font for everything**: notes, headings, sidebars, tabs, settings. It is the
+  device's own (SF Mono on a Mac or iPhone, Cascadia Code or Consolas on Windows, JetBrains Mono or
+  Source Code Pro where installed, else the system monospace); nothing is downloaded or bundled. A
+  font chosen under Settings → Appearance still wins.
+- **Eighty columns.** With *Readable line length* on, a line holds 80 characters.
+- **Dark is black** (`#000`, kind to OLED screens), with sidebars a shade off it and parchment text.
+  **Light is parchment** (`#e8dcc4`) with brown-black ink; every text colour is at least 4.5:1 on it.
+- **Square corners** on buttons, inputs, checkboxes, tags, callouts, code, dialogs and tabs.
+- **A block cursor** in amber where the device can draw one (desktop Obsidian does; others keep the line).
+- **Headings show their level**, dimmed: `# `, `## `, `### ` … In Live Preview the marks are drawn on
+  every heading except the one being edited, where the real ones are showing.
+- **Bullets are `>` prompts**, and quotes have a thin rule, like `│`.
 
 ## Installing
 
@@ -24,17 +40,18 @@ Choose dark or light under *Base color scheme*. Both are designed; neither is an
 | Element | Looks like |
 |---|---|
 | Headings | H1 amber → H2 coral → H3 gold → H4 sage → H5 mauve → H6 stone. Each level is a step smaller and lighter; H6 is in small capitals. |
+| Heading marks | `#` to `######` before each heading, in the faint text colour |
 | Note title | Text colour, at H1 size, so the amber H1 under it still stands out |
 | **Bold** | Honey |
 | *Italics* | Olive |
 | ~~Strikethrough~~ | Faded, with a coral line |
-| `Inline code` | Mint on a dark chip |
+| `Inline code` | Mint on a square chip |
 | Code blocks | A darker panel of their own, with syntax colours from the heading palette |
 | Links | Coral, underlined a little below the letters; the underline darkens on hover. Unresolved links are dashed and dimmer. |
 | #tags | Rose pills |
-| ==Highlights== | An amber wash with soft corners |
-| > Quotes | A gold rule and a gold tint, in the editor too |
-| Lists | Amber bullets, gold numbers |
+| ==Highlights== | An amber wash, square like a terminal selection |
+| > Quotes | A thin gold rule and a gold tint, in the editor too |
+| Lists | Amber `>` bullets, gold numbers |
 | Rules (`---`) | Amber, fading out at both ends |
 | Tables | An amber-tinted header row |
 | Callouts | A coloured rule down the left, on top of the usual tint |
