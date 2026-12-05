@@ -1,0 +1,556 @@
+/* ==========================================================================
+   Brewin — a warm theme for Obsidian, Ember palette
+   ==========================================================================
+   Every markdown element has its own look:
+     headings  H1 amber → H2 coral → H3 gold → H4 sage → H5 mauve → H6 stone,
+               each a step smaller and lighter, H6 in small capitals
+     bold      honey          italics   olive         ~~strike~~  faded, coral line
+     `code`    mint on a dark chip      code blocks   their own darker panel
+     links     coral          #tags     rose pills    ==highlight== amber wash
+     quotes    gold rule      lists     amber bullets, gold numbers
+     tasks     sage ticks, and 19 more symbols ([!] [?] [>] [-] [/] …), each its own colour
+     callouts  a coloured rule down the left
+
+   Sections 1 and 2 hold the dark and light palettes; section 3 maps the
+   palette onto Obsidian's variables once, for both. Change a colour in 1 or 2
+   and it changes everywhere it is used.
+
+   Scope: inside notes, plus the accent colour (buttons, toggles, Brewin
+   plugins). Sidebars, dialogs and settings keep Obsidian's own layout, which
+   already works on a phone. Fonts are each device's own; nothing is bundled.
+   ========================================================================== */
+
+/* ── 1 · Dark: warm black and parchment ─────────────────────────────────── */
+.theme-dark {
+  --color-base-00: #1f1b18;   /* page */
+  --color-base-05: #221e1a;
+  --color-base-10: #25201c;
+  --color-base-20: #2a2420;   /* sidebars */
+  --color-base-25: #302924;
+  --color-base-30: #3a322b;   /* borders */
+  --color-base-35: #463c34;
+  --color-base-40: #5a4f45;
+  --color-base-50: #7a6e62;   /* faint text */
+  --color-base-60: #a0958a;
+  --color-base-70: #bfb3a5;   /* muted text */
+  --color-base-100: #e6dccf;  /* text */
+
+  /* Accent: amber. Dark text on it; white on amber is unreadable. */
+  --accent-h: 28;
+  --accent-s: 83%;
+  --accent-l: 65%;
+  --text-on-accent: #1f1b18;
+  --text-on-accent-inverted: #ffffff;
+
+  /* Meaning colours (callouts, plugin states): warmer, still plainly red, green, blue… */
+  --color-red: #f2554d;      --color-red-rgb: 242, 85, 77;
+  --color-orange: #ec9a45;   --color-orange-rgb: 236, 154, 69;
+  --color-yellow: #e3c561;   --color-yellow-rgb: 227, 197, 97;
+  --color-green: #6cc070;    --color-green-rgb: 108, 192, 112;
+  --color-cyan: #5fc9c0;     --color-cyan-rgb: 95, 201, 192;
+  --color-blue: #5c9ded;     --color-blue-rgb: 92, 157, 237;
+  --color-purple: #b08cf0;   --color-purple-rgb: 176, 140, 240;
+  --color-pink: #ec92bf;     --color-pink-rgb: 236, 146, 191;
+
+  --ember-h1: #f0a35e;         /* amber */
+  --ember-h2: #e57a68;         /* coral */
+  --ember-h3: #d9b35f;         /* gold */
+  --ember-h4: #9fbf7a;         /* sage */
+  --ember-h5: #c99ad6;         /* mauve */
+  --ember-h6: #a89f94;         /* stone */
+  --ember-bold: #f2c38b;       /* honey */
+  --ember-italic: #b5c58a;     /* olive */
+  --ember-code: #8fd3c1;       /* mint */
+  --ember-code-bg: #2c2521;
+  --ember-block-bg: #181512;
+  --ember-block-text: #ddd2c4;
+  --ember-link: #ef8a6f;
+  --ember-link-hover: #f7ab94;
+  --ember-tag: #e59aa6;        /* rose */
+  --ember-quote: #d8ccbb;
+  --ember-tick: #9fbf7a;
+  --ember-wash: rgba(240, 163, 94, 0.3);
+}
+
+/* ── 2 · Light: paper and ink ───────────────────────────────────────────── */
+.theme-light {
+  --color-base-00: #fbf7f0;
+  --color-base-05: #f8f3eb;
+  --color-base-10: #f6f0e7;
+  --color-base-20: #f1ebe1;
+  --color-base-25: #ebe3d6;
+  --color-base-30: #e2d8c9;
+  --color-base-35: #d8ccbb;
+  --color-base-40: #c2b5a3;
+  --color-base-50: #a89a89;
+  --color-base-60: #75695d;
+  --color-base-70: #5f5449;
+  --color-base-100: #2b241e;
+
+  /* Accent: burnt amber, dark enough for white text. */
+  --accent-h: 26;
+  --accent-s: 84%;
+  --accent-l: 36%;
+  --text-on-accent: #ffffff;
+  --text-on-accent-inverted: #2b241e;
+
+  --color-red: #d63b30;      --color-red-rgb: 214, 59, 48;
+  --color-orange: #d9700a;   --color-orange-rgb: 217, 112, 10;
+  --color-yellow: #c99700;   --color-yellow-rgb: 201, 151, 0;
+  --color-green: #2f9a48;    --color-green-rgb: 47, 154, 72;
+  --color-cyan: #11a39b;     --color-cyan-rgb: 17, 163, 155;
+  --color-blue: #2b6fc9;     --color-blue-rgb: 43, 111, 201;
+  --color-purple: #7a52d6;   --color-purple-rgb: 122, 82, 214;
+  --color-pink: #c63f7f;     --color-pink-rgb: 198, 63, 127;
+
+  --ember-h1: #b25a0c;
+  --ember-h2: #b23f2c;
+  --ember-h3: #8a6510;
+  --ember-h4: #4b7a2a;
+  --ember-h5: #8a4aa6;
+  --ember-h6: #6f655a;
+  --ember-bold: #8f4a0e;
+  --ember-italic: #5c6b1f;
+  --ember-code: #1d6e5f;
+  --ember-code-bg: #efe7da;
+  --ember-block-bg: #f3ece1;
+  --ember-block-text: #3a3129;
+  --ember-link: #b8452c;
+  --ember-link-hover: #8f3018;
+  --ember-tag: #a83f5c;
+  --ember-quote: #4a4037;
+  --ember-tick: #4b7a2a;
+  --ember-wash: rgba(240, 163, 94, 0.38);
+}
+
+/* ── 3 · The palette mapped onto Obsidian ───────────────────────────────── */
+/* Mapped where the theme class sits, not on body: a var() resolves where it is declared, so this
+   keeps working wherever Obsidian puts .theme-light (PDF export does it for printing). */
+.theme-dark,
+.theme-light {
+  /* Headings: one colour each, stepping down in size and weight. */
+  --h1-color: var(--ember-h1);
+  --h2-color: var(--ember-h2);
+  --h3-color: var(--ember-h3);
+  --h4-color: var(--ember-h4);
+  --h5-color: var(--ember-h5);
+  --h6-color: var(--ember-h6);
+  --h1-size: 1.85em;
+  --h2-size: 1.6em;
+  --h3-size: 1.38em;
+  --h4-size: 1.22em;
+  --h5-size: 1.1em;
+  --h6-size: 1em;
+  --h1-weight: 800;
+  --h2-weight: 750;
+  --h3-weight: 700;
+  --h4-weight: 650;
+  --h5-weight: 600;
+  --h6-weight: 650;
+  --h1-line-height: 1.2;
+  --h2-line-height: 1.25;
+  --h3-line-height: 1.3;
+  --h4-line-height: 1.35;
+  --h5-line-height: 1.4;
+  --h6-line-height: 1.4;
+  --h1-letter-spacing: -0.02em;
+  --h2-letter-spacing: -0.015em;
+  --h6-variant: small-caps;
+  --h6-letter-spacing: 0.06em;
+
+  /* The note's title stays in text colour, so the amber H1 below it still stands out. */
+  --inline-title-color: var(--text-normal);
+  --inline-title-size: var(--h1-size);
+  --inline-title-weight: 800;
+
+  --bold-color: var(--ember-bold);
+  --bold-modifier: 300;
+  --italic-color: var(--ember-italic);
+
+  /* Inline code: mint on a chip. Code blocks re-scope these in section 4. */
+  --code-normal: var(--ember-code);
+  --code-background: var(--ember-code-bg);
+  --code-border-color: var(--background-modifier-border);
+  --code-border-width: 1px;
+  --code-radius: 5px;
+  --code-comment: var(--text-faint);
+  --code-function: var(--ember-h3);
+  --code-keyword: var(--ember-h2);
+  --code-string: var(--ember-h4);
+  --code-value: var(--ember-h1);
+  --code-property: var(--ember-h5);
+  --code-tag: var(--ember-h2);
+  --code-operator: var(--ember-bold);
+  --code-punctuation: var(--ember-h6);
+  --code-important: var(--ember-h1);
+
+  --link-color: var(--ember-link);
+  --link-color-hover: var(--ember-link-hover);
+  --link-external-color: var(--ember-link);
+  --link-external-color-hover: var(--ember-link-hover);
+  --link-unresolved-color: var(--ember-link);
+  --link-unresolved-opacity: 0.7;
+  --link-unresolved-decoration-style: dashed;
+
+  --tag-color: var(--ember-tag);
+  --tag-background: color-mix(in srgb, var(--ember-tag) 13%, transparent);
+  --tag-background-hover: color-mix(in srgb, var(--ember-tag) 22%, transparent);
+  --tag-border-color: color-mix(in srgb, var(--ember-tag) 30%, transparent);
+  --tag-border-width: 1px;
+  --tag-weight: 500;
+
+  --text-highlight-bg: var(--ember-wash);
+
+  --blockquote-border-color: var(--ember-h3);
+  --blockquote-border-thickness: 3px;
+  --blockquote-color: var(--ember-quote);
+  --blockquote-background-color: color-mix(in srgb, var(--ember-h3) 7%, transparent);
+
+  --hr-color: color-mix(in srgb, var(--ember-h1) 55%, transparent);
+  --hr-thickness: 1px;
+
+  --list-marker-color: var(--ember-h1);
+  --list-marker-color-hover: var(--ember-bold);
+  --list-marker-color-collapsed: var(--ember-h2);
+
+  --checkbox-color: var(--ember-tick);
+  --checkbox-color-hover: var(--ember-tick);
+  --checkbox-border-color: var(--ember-h6);
+  --checkbox-marker-color: var(--background-primary);
+  --checklist-done-color: var(--text-faint);
+
+  --table-header-background: color-mix(in srgb, var(--ember-h1) 9%, transparent);
+  --table-header-color: var(--text-normal);
+
+  --embed-border-start: 2px solid color-mix(in srgb, var(--ember-h1) 60%, transparent);
+  --caret-color: var(--ember-h1);
+
+  /* Callouts: a coloured rule down the left on top of the usual tint. */
+  --callout-border-width: 0 0 0 3px;
+  --callout-border-opacity: 0.8;
+}
+
+/* Phones: Obsidian swaps in pure black pages (and pure black text in light mode) and its own tag
+   background. Keep the warm palette on every device. */
+.is-mobile.theme-dark {
+  --color-base-00: #1f1b18;
+  --color-base-10: #25201c;
+  --color-base-20: #2a2420;
+}
+.is-mobile.theme-light {
+  --color-base-100: #2b241e;
+}
+.is-mobile.theme-dark,
+.is-mobile.theme-light {
+  --tag-background: color-mix(in srgb, var(--ember-tag) 13%, transparent);
+}
+
+/* A phone shows less, so the steps are closer together — but still steps. */
+.is-phone.theme-dark,
+.is-phone.theme-light {
+  --h1-size: 1.55em;
+  --h2-size: 1.38em;
+  --h3-size: 1.24em;
+  --h4-size: 1.14em;
+  --h5-size: 1.06em;
+  --h6-size: 1em;
+}
+
+/* ── 4 · Elements variables can't reach ─────────────────────────────────── */
+
+/* Code blocks: a darker panel with parchment text; the syntax colours come from section 3. */
+.markdown-rendered pre,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock {
+  --code-background: var(--ember-block-bg);
+  --code-normal: var(--ember-block-text);
+}
+.markdown-rendered pre {
+  border-radius: 8px;
+}
+
+/* ~~Struck~~ text fades, and the line through it is coral. */
+.markdown-rendered del,
+.markdown-rendered s,
+.cm-s-obsidian .cm-strikethrough {
+  color: var(--text-faint);
+  text-decoration-color: color-mix(in srgb, var(--ember-h2) 75%, transparent);
+}
+
+/* Links: a thin underline set below the letters, full strength on hover. */
+.markdown-rendered a.internal-link,
+.markdown-rendered a.external-link,
+.markdown-source-view.mod-cm6 .cm-underline {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+.markdown-rendered a.internal-link:hover,
+.markdown-rendered a.external-link:hover,
+.markdown-source-view.mod-cm6 .cm-underline:hover {
+  text-decoration-color: currentColor;
+}
+
+/* ==Highlights== get soft corners. */
+.markdown-rendered mark,
+.cm-s-obsidian span.cm-highlight {
+  border-radius: 3px;
+}
+
+/* Rules fade out at both ends. */
+.markdown-rendered hr,
+.markdown-source-view.mod-cm6 hr {
+  border-top: none;
+  height: var(--hr-thickness);
+  background: linear-gradient(90deg, transparent, var(--hr-color) 15%, var(--hr-color) 85%, transparent);
+}
+
+/* Numbered lists count in gold; bullets are amber via section 3. */
+.markdown-rendered ol > li::marker,
+.markdown-source-view.mod-cm6 .cm-formatting-list-ol {
+  color: var(--ember-h3);
+}
+
+/* Quotes carry their tint in the editor too, not only when reading. */
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-quote {
+  background-color: var(--blockquote-background-color);
+}
+
+/* ── 5 · Task symbols ───────────────────────────────────────────────────── */
+/* A box can hold more than a tick: type the symbol between the brackets. Each fills the box with its
+   own colour and draws its own mark, the way Obsidian draws its tick. Only [x] and [-] strike the line
+   through; every other symbol leaves the text as it is.
+
+     [x] done        [/] in progress   [-] cancelled     [>] forwarded     [<] scheduled
+     [?] question    [!] important     [*] star          ["] quote         [i] information
+     [I] idea        [S] money         [l] location      [k] key           [b] bookmark
+     [f] fire        [w] win           [u] up            [d] down          [p] pro   [c] con
+
+   Reading view marks the list item (li[data-task]); Live Preview marks the box itself
+   (input[data-task]). Each rule covers both. Icons are Lucide's, as in the rest of Obsidian. */
+
+/* [>] forwarded, moved on */
+:is(li[data-task=">"] > input, li[data-task=">"] > p > input, input[data-task=">"]):checked {
+  --checkbox-color: var(--text-muted);
+  --checkbox-color-hover: var(--text-muted);
+}
+:is(li[data-task=">"] > input, li[data-task=">"] > p > input, input[data-task=">"]):checked::after {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E");
+  -webkit-mask-size: 76%;
+  -webkit-mask-position: 50% 50%;
+}
+
+/* [<] scheduled */
+:is(li[data-task="<"] > input, li[data-task="<"] > p > input, input[data-task="<"]):checked {
+  --checkbox-color: var(--text-muted);
+  --checkbox-color-hover: var(--text-muted);
+}
+:is(li[data-task="<"] > input, li[data-task="<"] > p > input, input[data-task="<"]):checked::after {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2v4'/%3E%3Cpath d='M16 2v4'/%3E%3Crect x='3' y='4' width='18' height='18' rx='2'/%3E%3Cpath d='M3 10h18'/%3E%3C/svg%3E");
+  -webkit-mask-size: 76%;
+  -webkit-mask-position: 50% 50%;
+}
+
+/* [?] question */
+:is(li[data-task="?"] > input, li[data-task="?"] > p > input, input[data-task="?"]):checked {
+  --checkbox-color: var(--color-yellow);
+  --checkbox-color-hover: var(--color-yellow);
+}
+:is(li[data-task="?"] > input, li[data-task="?"] > p > input, input[data-task="?"]):checked::after {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='5 4 14 16' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E");
+  -webkit-mask-size: 76%;
+  -webkit-mask-position: 50% 50%;
+}
+
+/* [!] important */
+:is(li[data-task="!"] > input, li[data-task="!"] > p > input, input[data-task="!"]):checked {
+  --checkbox-color: var(--color-orange);
+  --checkbox-color-hover: var(--color-orange);
+}
+:is(li[data-task="!"] > input, li[data-task="!"] > p > input, input[data-task="!"]):checked::after {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='5 3 14 18' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6v8'/%3E%3Cpath d='M12 18h.01'/%3E%3C/svg%3E");
+  -webkit-mask-size: 76%;
+  -webkit-mask-position: 50% 50%;
+}
+
+/* ["] quote */
+:is(li[data-task="\""] > input, li[data-task="\""] > p > input, input[data-task="\""]):checked {
+  --checkbox-color: var(--color-cyan);
+  --checkbox-color-hover: var(--color-cyan);
+}
+:is(li[data-task="\""] > input, li[data-task="\""] > p > input, input[data-task="\""]):checked::after {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z'/%3E%3Cpath d='M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z'/%3E%3C/svg%3E");
+  -webkit-mask-size: 76%;
+  -webkit-mask-position: 50% 50%;
+}
+
+/* [-] cancelled */
+:is(li[data-task="-"] > input, li[data-task="-"] > p > input, input[data-task="-"]):checked {
+  --checkbox-color: var(--text-faint);
+  --checkbox-color-hover: var(--text-faint);
+}
+:is(li[data-task="-"] > input, li[data-task="-"] > p > input, input[data-task="-"]):checked::after {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E");
+  -webkit-mask-size: 76%;
+  -webkit-mask-position: 50% 50%;
+}
+
+/* [*] star */
+:is(li[data-task="*"] > input, li[data-task="*"] > p > input, input[data-task="*"]):checked {
+  --checkbox-color: var(--color-yellow);
+  --checkbox-color-hover: var(--color-yellow);
+}
+:is(li[data-task="*"] > input, li[data-task="*"] > p > input, input[data-task="*"]):checked::after {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z'/%3E%3C/svg%3E");
+  -webkit-mask-size: 76%;
+  -webkit-mask-position: 50% 50%;
+}
+
+/* [l] location */
+:is(li[data-task="l"] > input, li[data-task="l"] > p > input, input[data-task="l"]):checked {
+  --checkbox-color: var(--color-red);
+  --checkbox-color-hover: var(--color-red);
+}
+:is(li[data-task="l"] > input, li[data-task="l"] > p > input, input[data-task="l"]):checked::after {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E");
+  -webkit-mask-size: 76%;
+  -webkit-mask-position: 50% 50%;
+}
+
+/* [i] information */
+:is(li[data-task="i"] > input, li[data-task="i"] > p > input, input[data-task="i"]):checked {
+  --checkbox-color: var(--color-blue);
+  --checkbox-color-hover: var(--color-blue);
+}
+:is(li[data-task="i"] > input, li[data-task="i"] > p > input, input[data-task="i"]):checked::after {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='5 3 14 18' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 11v7'/%3E%3Cpath d='M12 7h.01'/%3E%3C/svg%3E");
+  -webkit-mask-size: 76%;
+  -webkit-mask-position: 50% 50%;
+}
+
+/* [S] savings, money */
+:is(li[data-task="S"] > input, li[data-task="S"] > p > input, input[data-task="S"]):checked {
+  --checkbox-color: var(--color-green);
+  --checkbox-color-hover: var(--color-green);
+}
+:is(li[data-task="S"] > input, li[data-task="S"] > p > input, input[data-task="S"]):checked::after {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 7c0-5.333-8-5.333-8 0'/%3E%3Cpath d='M10 7v14'/%3E%3Cpath d='M6 21h12'/%3E%3Cpath d='M6 13h10'/%3E%3C/svg%3E");
+  -webkit-mask-size: 76%;
+  -webkit-mask-position: 50% 50%;
+}
+
+/* [I] idea */
+:is(li[data-task="I"] > input, li[data-task="I"] > p > input, input[data-task="I"]):checked {
+  --checkbox-color: var(--color-yellow);
+  --checkbox-color-hover: var(--color-yellow);
+}
+:is(li[data-task="I"] > input, li[data-task="I"] > p > input, input[data-task="I"]):checked::after {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5'/%3E%3Cpath d='M9 18h6'/%3E%3Cpath d='M10 22h4'/%3E%3C/svg%3E");
+  -webkit-mask-size: 76%;
+  -webkit-mask-position: 50% 50%;
+}
+
+/* [f] fire, urgent */
+:is(li[data-task="f"] > input, li[data-task="f"] > p > input, input[data-task="f"]):checked {
+  --checkbox-color: var(--color-red);
+  --checkbox-color-hover: var(--color-red);
+}
+:is(li[data-task="f"] > input, li[data-task="f"] > p > input, input[data-task="f"]):checked::after {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4'/%3E%3C/svg%3E");
+  -webkit-mask-size: 76%;
+  -webkit-mask-position: 50% 50%;
+}
+
+/* [k] key */
+:is(li[data-task="k"] > input, li[data-task="k"] > p > input, input[data-task="k"]):checked {
+  --checkbox-color: var(--color-yellow);
+  --checkbox-color-hover: var(--color-yellow);
+}
+:is(li[data-task="k"] > input, li[data-task="k"] > p > input, input[data-task="k"]):checked::after {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4'/%3E%3Cpath d='m21 2-9.6 9.6'/%3E%3Ccircle cx='7.5' cy='15.5' r='5.5'/%3E%3C/svg%3E");
+  -webkit-mask-size: 76%;
+  -webkit-mask-position: 50% 50%;
+}
+
+/* [u] up, improving */
+:is(li[data-task="u"] > input, li[data-task="u"] > p > input, input[data-task="u"]):checked {
+  --checkbox-color: var(--color-green);
+  --checkbox-color-hover: var(--color-green);
+}
+:is(li[data-task="u"] > input, li[data-task="u"] > p > input, input[data-task="u"]):checked::after {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 7h6v6'/%3E%3Cpath d='m22 7-8.5 8.5-5-5L2 17'/%3E%3C/svg%3E");
+  -webkit-mask-size: 76%;
+  -webkit-mask-position: 50% 50%;
+}
+
+/* [d] down, slipping */
+:is(li[data-task="d"] > input, li[data-task="d"] > p > input, input[data-task="d"]):checked {
+  --checkbox-color: var(--color-red);
+  --checkbox-color-hover: var(--color-red);
+}
+:is(li[data-task="d"] > input, li[data-task="d"] > p > input, input[data-task="d"]):checked::after {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 17h6v-6'/%3E%3Cpath d='m22 17-8.5-8.5-5 5L2 7'/%3E%3C/svg%3E");
+  -webkit-mask-size: 76%;
+  -webkit-mask-position: 50% 50%;
+}
+
+/* [w] win */
+:is(li[data-task="w"] > input, li[data-task="w"] > p > input, input[data-task="w"]):checked {
+  --checkbox-color: var(--color-purple);
+  --checkbox-color-hover: var(--color-purple);
+}
+:is(li[data-task="w"] > input, li[data-task="w"] > p > input, input[data-task="w"]):checked::after {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978'/%3E%3Cpath d='M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978'/%3E%3Cpath d='M18 9h1.5a1 1 0 0 0 0-5H18'/%3E%3Cpath d='M4 22h16'/%3E%3Cpath d='M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z'/%3E%3Cpath d='M6 9H4.5a1 1 0 0 1 0-5H6'/%3E%3C/svg%3E");
+  -webkit-mask-size: 76%;
+  -webkit-mask-position: 50% 50%;
+}
+
+/* [p] pro */
+:is(li[data-task="p"] > input, li[data-task="p"] > p > input, input[data-task="p"]):checked {
+  --checkbox-color: var(--color-green);
+  --checkbox-color-hover: var(--color-green);
+}
+:is(li[data-task="p"] > input, li[data-task="p"] > p > input, input[data-task="p"]):checked::after {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z'/%3E%3Cpath d='M7 10v12'/%3E%3C/svg%3E");
+  -webkit-mask-size: 76%;
+  -webkit-mask-position: 50% 50%;
+}
+
+/* [c] con */
+:is(li[data-task="c"] > input, li[data-task="c"] > p > input, input[data-task="c"]):checked {
+  --checkbox-color: var(--color-orange);
+  --checkbox-color-hover: var(--color-orange);
+}
+:is(li[data-task="c"] > input, li[data-task="c"] > p > input, input[data-task="c"]):checked::after {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z'/%3E%3Cpath d='M17 14V2'/%3E%3C/svg%3E");
+  -webkit-mask-size: 76%;
+  -webkit-mask-position: 50% 50%;
+}
+
+/* [b] bookmark */
+:is(li[data-task="b"] > input, li[data-task="b"] > p > input, input[data-task="b"]):checked {
+  --checkbox-color: var(--color-orange);
+  --checkbox-color-hover: var(--color-orange);
+}
+:is(li[data-task="b"] > input, li[data-task="b"] > p > input, input[data-task="b"]):checked::after {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z'/%3E%3C/svg%3E");
+  -webkit-mask-size: 76%;
+  -webkit-mask-position: 50% 50%;
+}
+
+/* [/] in progress: the box half filled in sage, no mark. */
+:is(li[data-task="/"] > input, li[data-task="/"] > p > input, input[data-task="/"]):checked {
+  --checkbox-color-hover: transparent;
+  background: linear-gradient(90deg, var(--ember-tick) 50%, transparent 50%);
+  border-color: var(--ember-tick);
+}
+:is(li[data-task="/"] > input, li[data-task="/"] > p > input, input[data-task="/"]):checked::after {
+  display: none;
+}
+
+/* [-] cancelled: the line fades and is struck through in coral, like ~~struck~~ text. */
+ul > li.task-list-item[data-task="-"],
+.markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="-"] {
+  color: var(--text-faint);
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--ember-h2) 75%, transparent);
+}
