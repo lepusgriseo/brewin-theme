@@ -639,3 +639,470 @@ ul > li.task-list-item[data-task="-"],
   font-weight: 700;
 }
 
+/* ── 7 · Brewin plugins ─────────────────────────────────────────────────── */
+/* The Brewin plugins in the terminal look. All of it lives here: with any other theme they keep their
+   own neutral style. Each plugin has a signature colour from the Ember palette (--brewin-hue), which
+   replaces the accent inside its own views and windows. Sizes and tap targets are left to the plugins.
+   `:not(#brewin-never)` matches everything; it only lends these rules the weight to win. */
+
+/* planner */
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-tasks-dashboard"],
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-tasks-project"],
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-calendar"],
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-time"],
+body:not(#brewin-never) .modal.brewin-capture-modal,
+body:not(#brewin-never) .modal.brewin-planner-window,
+body:not(#brewin-never) .modal.brewin-project-modal,
+body:not(#brewin-never) .modal.brewin-plan-modal {
+  --brewin-hue: var(--ember-h1);
+}
+
+body:not(#brewin-never) .side-dock-ribbon-action[aria-label^="Brewin Planner"],
+body:not(#brewin-never) .side-dock-ribbon-action[aria-label^="Brewin: calendar"],
+body:not(#brewin-never) .side-dock-ribbon-action[aria-label^="Brewin: quick capture"] {
+  color: var(--ember-h1);
+}
+
+/* habits */
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-habits"],
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-analytics"],
+body:not(#brewin-never) .modal.brewin-habits-modal,
+body:not(#brewin-never) .modal.brewin-stack-modal {
+  --brewin-hue: var(--ember-h4);
+}
+
+body:not(#brewin-never) .side-dock-ribbon-action[aria-label^="Brewin: habits"] {
+  color: var(--ember-h4);
+}
+
+/* fitness */
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-fitness-dashboard"],
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-fitness-library"],
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-fitness-progression"],
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-fitness-session"],
+body:not(#brewin-never) .modal.brewin-fitness-window,
+body:not(#brewin-never) .modal.brewin-fitness-ladder-modal,
+body:not(#brewin-never) .modal.brewin-fitness-tally-modal {
+  --brewin-hue: var(--ember-h2);
+}
+
+body:not(#brewin-never) .side-dock-ribbon-action[aria-label^="Brewin Fitness"] {
+  color: var(--ember-h2);
+}
+
+/* bikes */
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-bikes"],
+body:not(#brewin-never) .modal.brewin-bikes-window {
+  --brewin-hue: var(--ember-h3);
+}
+
+body:not(#brewin-never) .side-dock-ribbon-action[aria-label^="Brewin: Bikes"] {
+  color: var(--ember-h3);
+}
+
+/* lan */
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-lan"],
+body:not(#brewin-never) .modal.brewin-lan-window,
+body:not(#brewin-never) .modal.brewin-lan-search-modal {
+  --brewin-hue: var(--ember-code);
+}
+
+body:not(#brewin-never) .side-dock-ribbon-action[aria-label^="Brewin: LAN"] {
+  color: var(--ember-code);
+}
+
+/* atlas */
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-atlas"] {
+  --brewin-hue: color-mix(in srgb, var(--color-blue) 82%, var(--text-normal));
+}
+
+body:not(#brewin-never) .side-dock-ribbon-action[aria-label^="Brewin Atlas"] {
+  color: color-mix(in srgb, var(--color-blue) 82%, var(--text-normal));
+}
+
+/* inventory */
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-inventory"],
+body:not(#brewin-never) .modal.brewin-inventory-window,
+body:not(#brewin-never) .modal.brewin-inventory-quick,
+body:not(#brewin-never) .modal.brewin-inventory-modal {
+  --brewin-hue: var(--ember-bold);
+}
+
+body:not(#brewin-never) .side-dock-ribbon-action[aria-label^="Inventory"] {
+  color: var(--ember-bold);
+}
+
+/* library */
+body:not(#brewin-never) .modal.brewin-library-window,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-library-view"] {
+  --brewin-hue: var(--ember-h5);
+}
+
+body:not(#brewin-never) .side-dock-ribbon-action[aria-label^="Library"] {
+  color: var(--ember-h5);
+}
+
+/* ledger */
+body:not(#brewin-never) .modal.brewin-ledger-window,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-ledger-view"] {
+  --brewin-hue: color-mix(in srgb, var(--color-green) 75%, var(--text-normal));
+}
+
+body:not(#brewin-never) .side-dock-ribbon-action[aria-label^="Ledger"] {
+  color: color-mix(in srgb, var(--color-green) 75%, var(--text-normal));
+}
+
+/* ikigai */
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-ikigai"],
+body:not(#brewin-never) .modal.brewin-ikigai-window,
+body:not(#brewin-never) .modal.brewin-ikigai-serves-modal {
+  --brewin-hue: var(--ember-tag);
+}
+
+body:not(#brewin-never) .side-dock-ribbon-action[aria-label^="Ikigai"] {
+  color: var(--ember-tag);
+}
+
+/* The hue takes over the accent. Text on it follows --text-on-accent: black in dark, white in light. */
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-tasks-dashboard"],
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-tasks-project"],
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-calendar"],
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-time"],
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-habits"],
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-analytics"],
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-fitness-dashboard"],
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-fitness-library"],
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-fitness-progression"],
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-fitness-session"],
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-bikes"],
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-lan"],
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-atlas"],
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-inventory"],
+body:not(#brewin-never) .modal.brewin-library-window,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-library-view"],
+body:not(#brewin-never) .modal.brewin-ledger-window,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-ledger-view"],
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-ikigai"],
+body:not(#brewin-never) .modal.brewin-capture-modal,
+body:not(#brewin-never) .modal.brewin-planner-window,
+body:not(#brewin-never) .modal.brewin-project-modal,
+body:not(#brewin-never) .modal.brewin-plan-modal,
+body:not(#brewin-never) .modal.brewin-habits-modal,
+body:not(#brewin-never) .modal.brewin-stack-modal,
+body:not(#brewin-never) .modal.brewin-fitness-window,
+body:not(#brewin-never) .modal.brewin-fitness-ladder-modal,
+body:not(#brewin-never) .modal.brewin-fitness-tally-modal,
+body:not(#brewin-never) .modal.brewin-bikes-window,
+body:not(#brewin-never) .modal.brewin-lan-window,
+body:not(#brewin-never) .modal.brewin-lan-search-modal,
+body:not(#brewin-never) .modal.brewin-inventory-window,
+body:not(#brewin-never) .modal.brewin-inventory-quick,
+body:not(#brewin-never) .modal.brewin-inventory-modal,
+body:not(#brewin-never) .modal.brewin-ikigai-window,
+body:not(#brewin-never) .modal.brewin-ikigai-serves-modal {
+  --interactive-accent: var(--brewin-hue);
+  --interactive-accent-hover: color-mix(in srgb, var(--brewin-hue) 85%, var(--text-normal));
+  --text-accent: var(--brewin-hue);
+  --text-accent-hover: var(--brewin-hue);
+  --background-modifier-border-focus: var(--brewin-hue);
+}
+
+/* Typewriter headings, plain reading text: the device's own sans for everything you read or press,
+   the mono for titles, dates and figures. Small corners in place of square ones. */
+body:not(#brewin-never) .workspace-leaf-content[data-type^="brewin-"] > .view-content,
+body:not(#brewin-never) .modal[class*="brewin-"] {
+  --brewin-read: system-ui, -apple-system, "Segoe UI", Roboto, "Adwaita Sans", "Noto Sans", sans-serif;
+  --font-interface: var(--brewin-read);
+  --radius-s: 4px;
+  --radius-m: 6px;
+  --radius-l: 6px;
+  --button-radius: 6px;
+  --input-radius: 6px;
+  --checkbox-radius: 4px;
+  --clickable-icon-radius: 6px;
+  --toggle-radius: 12px;
+  --toggle-thumb-radius: 50%;
+  font-family: var(--brewin-read);
+}
+
+body:not(#brewin-never) .modal[class*="brewin-"] { border-radius: 12px; }
+
+body:not(#brewin-never) .workspace-leaf-content[data-type^="brewin-"] > .view-content button,
+body:not(#brewin-never) .modal[class*="brewin-"] button,
+body:not(#brewin-never) [class*="brewin-"][class*="chip"] {
+  border-radius: 6px;
+}
+
+/* Rows that are buttons: the line between them runs straight to its ends. */
+body:not(#brewin-never) .workspace-leaf-content[data-type^="brewin-"] > .view-content button[class*="-leaf"] { border-radius: 0; }
+
+/* A date's calendar sits at the left of its box: the date starts after it. */
+body:not(#brewin-never) .modal[class*="brewin-"] input[type="date"] { padding-inline-start: 28px; }
+
+body:not(#brewin-never) .workspace-leaf-content[data-type^="brewin-"] > .view-content :is(h1, h2, h3, h4),
+body:not(#brewin-never) .modal[class*="brewin-"] :is(h1, h2, h3, h4, .modal-title),
+body:not(#brewin-never) .brewin-dash-title,
+body:not(#brewin-never) [class*="brewin-"][class*="bar-title"],
+body:not(#brewin-never) .brewin-cal-title,
+body:not(#brewin-never) .brewin-today-date,
+body:not(#brewin-never) .brewin-fitness-session-title {
+  font-family: var(--brewin-mono);
+  color: var(--text-normal);
+}
+
+/* A heading's # marker belongs to notes. */
+body:not(#brewin-never) .workspace-leaf-content[data-type^="brewin-"] > .view-content :is(h1, h2, h3, h4)::before,
+body:not(#brewin-never) .modal[class*="brewin-"] :is(h1, h2, h3, h4)::before {
+  content: none;
+}
+
+/* A prompt for a title: ~/Habits $ ▌ under a rule in the plugin's colour. */
+
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-tasks-dashboard"] > .view-header,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-tasks-project"] > .view-header,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-calendar"] > .view-header,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-time"] > .view-header,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-habits"] > .view-header,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-analytics"] > .view-header,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-fitness-dashboard"] > .view-header,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-fitness-library"] > .view-header,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-fitness-progression"] > .view-header,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-fitness-session"] > .view-header,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-bikes"] > .view-header,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-lan"] > .view-header,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-atlas"] > .view-header,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-inventory"] > .view-header,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-library-view"] > .view-header,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-ledger-view"] > .view-header,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-ikigai"] > .view-header {
+  border-bottom: 1px solid var(--brewin-hue);
+}
+
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-tasks-dashboard"] .view-header-title::before,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-tasks-project"] .view-header-title::before,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-calendar"] .view-header-title::before,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-time"] .view-header-title::before,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-habits"] .view-header-title::before,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-analytics"] .view-header-title::before,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-fitness-dashboard"] .view-header-title::before,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-fitness-library"] .view-header-title::before,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-fitness-progression"] .view-header-title::before,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-fitness-session"] .view-header-title::before,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-bikes"] .view-header-title::before,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-lan"] .view-header-title::before,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-atlas"] .view-header-title::before,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-inventory"] .view-header-title::before,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-library-view"] .view-header-title::before,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-ledger-view"] .view-header-title::before,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-ikigai"] .view-header-title::before {
+  content: "~/";
+  color: var(--brewin-hue);
+}
+
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-tasks-dashboard"] .view-header-title::after,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-tasks-project"] .view-header-title::after,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-calendar"] .view-header-title::after,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-time"] .view-header-title::after,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-habits"] .view-header-title::after,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-analytics"] .view-header-title::after,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-fitness-dashboard"] .view-header-title::after,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-fitness-library"] .view-header-title::after,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-fitness-progression"] .view-header-title::after,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-fitness-session"] .view-header-title::after,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-bikes"] .view-header-title::after,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-lan"] .view-header-title::after,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-atlas"] .view-header-title::after,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-inventory"] .view-header-title::after,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-library-view"] .view-header-title::after,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-ledger-view"] .view-header-title::after,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-ikigai"] .view-header-title::after {
+  content: " $ ▌";
+  color: var(--brewin-hue);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-tasks-dashboard"] .view-header-title::after,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-tasks-project"] .view-header-title::after,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-calendar"] .view-header-title::after,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-time"] .view-header-title::after,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-habits"] .view-header-title::after,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-analytics"] .view-header-title::after,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-fitness-dashboard"] .view-header-title::after,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-fitness-library"] .view-header-title::after,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-fitness-progression"] .view-header-title::after,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-fitness-session"] .view-header-title::after,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-bikes"] .view-header-title::after,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-lan"] .view-header-title::after,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-atlas"] .view-header-title::after,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-inventory"] .view-header-title::after,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-library-view"] .view-header-title::after,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-ledger-view"] .view-header-title::after,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-ikigai"] .view-header-title::after {
+  animation: brewin-cursor 1.2s steps(1) infinite;
+}
+}
+
+@keyframes brewin-cursor { 50% { color: transparent; } }
+
+/* Section headings: the typewriter face, quiet, with nothing drawn round them. */
+body:not(#brewin-never) .brewin-section-header,
+body:not(#brewin-never) .brewin-caltasks-section-head,
+body:not(#brewin-never) .brewin-menu-section-head,
+body:not(#brewin-never) .brewin-fitness-section-header,
+body:not(#brewin-never) .brewin-atlas-section-header,
+body:not(#brewin-never) .brewin-atlas-intel-section-title,
+body:not(#brewin-never) .brewin-links-section-header,
+body:not(#brewin-never) .brewin-lan-section-title,
+body:not(#brewin-never) .brewin-library-section-head,
+body:not(#brewin-never) .brewin-library-card-head,
+body:not(#brewin-never) .brewin-inventory-section-label,
+body:not(#brewin-never) .brewin-ikigai-section-label,
+body:not(#brewin-never) .brewin-ledger-card-title,
+body:not(#brewin-never) .brewin-stack-modal-label,
+body:not(#brewin-never) .brewin-rewards-history-label {
+  font-family: var(--brewin-mono);
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+/* One status map: done green, due soon yellow, overdue red, paused stone. The plugins already
+   word these; this settles the colours. */
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-tasks-dashboard"],
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-tasks-project"],
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-calendar"],
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-time"],
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-habits"],
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-analytics"],
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-fitness-dashboard"],
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-fitness-library"],
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-fitness-progression"],
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-fitness-session"],
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-bikes"],
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-lan"],
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-atlas"],
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-inventory"],
+body:not(#brewin-never) .modal.brewin-library-window,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-library-view"],
+body:not(#brewin-never) .modal.brewin-ledger-window,
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-ledger-view"],
+body:not(#brewin-never) .workspace-leaf-content[data-type="brewin-ikigai"],
+body:not(#brewin-never) .modal.brewin-capture-modal,
+body:not(#brewin-never) .modal.brewin-planner-window,
+body:not(#brewin-never) .modal.brewin-project-modal,
+body:not(#brewin-never) .modal.brewin-plan-modal,
+body:not(#brewin-never) .modal.brewin-habits-modal,
+body:not(#brewin-never) .modal.brewin-stack-modal,
+body:not(#brewin-never) .modal.brewin-fitness-window,
+body:not(#brewin-never) .modal.brewin-fitness-ladder-modal,
+body:not(#brewin-never) .modal.brewin-fitness-tally-modal,
+body:not(#brewin-never) .modal.brewin-bikes-window,
+body:not(#brewin-never) .modal.brewin-lan-window,
+body:not(#brewin-never) .modal.brewin-lan-search-modal,
+body:not(#brewin-never) .modal.brewin-inventory-window,
+body:not(#brewin-never) .modal.brewin-inventory-quick,
+body:not(#brewin-never) .modal.brewin-inventory-modal,
+body:not(#brewin-never) .modal.brewin-ikigai-window,
+body:not(#brewin-never) .modal.brewin-ikigai-serves-modal {
+  --text-success: var(--color-green);
+  --text-warning: var(--color-yellow);
+  --text-error: var(--color-red);
+}
+
+body:not(#brewin-never) .brewin-paused-row {
+  border-color: var(--ember-h6);
+  color: var(--ember-h6);
+}
+
+/* One chart palette inside the plugins: Ember, stepped until it passes the colour-blindness
+   checks on black and on parchment (blue, orange, cyan, yellow, pink, green, purple, red). */
+body.theme-dark:not(#brewin-never) .workspace-leaf-content[data-type="brewin-tasks-dashboard"],
+body.theme-dark:not(#brewin-never) .workspace-leaf-content[data-type="brewin-tasks-project"],
+body.theme-dark:not(#brewin-never) .workspace-leaf-content[data-type="brewin-calendar"],
+body.theme-dark:not(#brewin-never) .workspace-leaf-content[data-type="brewin-time"],
+body.theme-dark:not(#brewin-never) .workspace-leaf-content[data-type="brewin-habits"],
+body.theme-dark:not(#brewin-never) .workspace-leaf-content[data-type="brewin-analytics"],
+body.theme-dark:not(#brewin-never) .workspace-leaf-content[data-type="brewin-fitness-dashboard"],
+body.theme-dark:not(#brewin-never) .workspace-leaf-content[data-type="brewin-fitness-library"],
+body.theme-dark:not(#brewin-never) .workspace-leaf-content[data-type="brewin-fitness-progression"],
+body.theme-dark:not(#brewin-never) .workspace-leaf-content[data-type="brewin-fitness-session"],
+body.theme-dark:not(#brewin-never) .workspace-leaf-content[data-type="brewin-bikes"],
+body.theme-dark:not(#brewin-never) .workspace-leaf-content[data-type="brewin-lan"],
+body.theme-dark:not(#brewin-never) .workspace-leaf-content[data-type="brewin-atlas"],
+body.theme-dark:not(#brewin-never) .workspace-leaf-content[data-type="brewin-inventory"],
+body.theme-dark:not(#brewin-never) .modal.brewin-library-window,
+body.theme-dark:not(#brewin-never) .workspace-leaf-content[data-type="brewin-library-view"],
+body.theme-dark:not(#brewin-never) .modal.brewin-ledger-window,
+body.theme-dark:not(#brewin-never) .workspace-leaf-content[data-type="brewin-ledger-view"],
+body.theme-dark:not(#brewin-never) .workspace-leaf-content[data-type="brewin-ikigai"],
+body.theme-dark:not(#brewin-never) .modal.brewin-capture-modal,
+body.theme-dark:not(#brewin-never) .modal.brewin-planner-window,
+body.theme-dark:not(#brewin-never) .modal.brewin-project-modal,
+body.theme-dark:not(#brewin-never) .modal.brewin-plan-modal,
+body.theme-dark:not(#brewin-never) .modal.brewin-habits-modal,
+body.theme-dark:not(#brewin-never) .modal.brewin-stack-modal,
+body.theme-dark:not(#brewin-never) .modal.brewin-fitness-window,
+body.theme-dark:not(#brewin-never) .modal.brewin-fitness-ladder-modal,
+body.theme-dark:not(#brewin-never) .modal.brewin-fitness-tally-modal,
+body.theme-dark:not(#brewin-never) .modal.brewin-bikes-window,
+body.theme-dark:not(#brewin-never) .modal.brewin-lan-window,
+body.theme-dark:not(#brewin-never) .modal.brewin-lan-search-modal,
+body.theme-dark:not(#brewin-never) .modal.brewin-inventory-window,
+body.theme-dark:not(#brewin-never) .modal.brewin-inventory-quick,
+body.theme-dark:not(#brewin-never) .modal.brewin-inventory-modal,
+body.theme-dark:not(#brewin-never) .modal.brewin-ikigai-window,
+body.theme-dark:not(#brewin-never) .modal.brewin-ikigai-serves-modal {
+  --color-blue: #3f86e0;
+  --color-orange: #d97f24;
+  --color-cyan: #0f9e93;
+  --color-yellow: #b98f00;
+  --color-pink: #d4558f;
+  --color-green: #2f9e44;
+  --color-purple: #8d6be0;
+  --color-red: #e2504a;
+}
+
+body.theme-light:not(#brewin-never) .workspace-leaf-content[data-type="brewin-tasks-dashboard"],
+body.theme-light:not(#brewin-never) .workspace-leaf-content[data-type="brewin-tasks-project"],
+body.theme-light:not(#brewin-never) .workspace-leaf-content[data-type="brewin-calendar"],
+body.theme-light:not(#brewin-never) .workspace-leaf-content[data-type="brewin-time"],
+body.theme-light:not(#brewin-never) .workspace-leaf-content[data-type="brewin-habits"],
+body.theme-light:not(#brewin-never) .workspace-leaf-content[data-type="brewin-analytics"],
+body.theme-light:not(#brewin-never) .workspace-leaf-content[data-type="brewin-fitness-dashboard"],
+body.theme-light:not(#brewin-never) .workspace-leaf-content[data-type="brewin-fitness-library"],
+body.theme-light:not(#brewin-never) .workspace-leaf-content[data-type="brewin-fitness-progression"],
+body.theme-light:not(#brewin-never) .workspace-leaf-content[data-type="brewin-fitness-session"],
+body.theme-light:not(#brewin-never) .workspace-leaf-content[data-type="brewin-bikes"],
+body.theme-light:not(#brewin-never) .workspace-leaf-content[data-type="brewin-lan"],
+body.theme-light:not(#brewin-never) .workspace-leaf-content[data-type="brewin-atlas"],
+body.theme-light:not(#brewin-never) .workspace-leaf-content[data-type="brewin-inventory"],
+body.theme-light:not(#brewin-never) .modal.brewin-library-window,
+body.theme-light:not(#brewin-never) .workspace-leaf-content[data-type="brewin-library-view"],
+body.theme-light:not(#brewin-never) .modal.brewin-ledger-window,
+body.theme-light:not(#brewin-never) .workspace-leaf-content[data-type="brewin-ledger-view"],
+body.theme-light:not(#brewin-never) .workspace-leaf-content[data-type="brewin-ikigai"],
+body.theme-light:not(#brewin-never) .modal.brewin-capture-modal,
+body.theme-light:not(#brewin-never) .modal.brewin-planner-window,
+body.theme-light:not(#brewin-never) .modal.brewin-project-modal,
+body.theme-light:not(#brewin-never) .modal.brewin-plan-modal,
+body.theme-light:not(#brewin-never) .modal.brewin-habits-modal,
+body.theme-light:not(#brewin-never) .modal.brewin-stack-modal,
+body.theme-light:not(#brewin-never) .modal.brewin-fitness-window,
+body.theme-light:not(#brewin-never) .modal.brewin-fitness-ladder-modal,
+body.theme-light:not(#brewin-never) .modal.brewin-fitness-tally-modal,
+body.theme-light:not(#brewin-never) .modal.brewin-bikes-window,
+body.theme-light:not(#brewin-never) .modal.brewin-lan-window,
+body.theme-light:not(#brewin-never) .modal.brewin-lan-search-modal,
+body.theme-light:not(#brewin-never) .modal.brewin-inventory-window,
+body.theme-light:not(#brewin-never) .modal.brewin-inventory-quick,
+body.theme-light:not(#brewin-never) .modal.brewin-inventory-modal,
+body.theme-light:not(#brewin-never) .modal.brewin-ikigai-window,
+body.theme-light:not(#brewin-never) .modal.brewin-ikigai-serves-modal {
+  --color-blue: #2b6fc9;
+  --color-orange: #d9700a;
+  --color-cyan: #00958c;
+  --color-yellow: #a87d00;
+  --color-pink: #c63f7f;
+  --color-green: #2f8a40;
+  --color-purple: #7a52d6;
+  --color-red: #d63b30;
+}

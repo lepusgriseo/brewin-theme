@@ -180,3 +180,7 @@ loads anything from the internet.
   Cybertron theme.
 
 Brewin itself is under the MIT licence: see [LICENSE](LICENSE).
+
+## Brewin plugins
+
+With this theme on, the Brewin plugins share one look: typewriter headings, plain text for reading, small corners, a signature colour for each (Planner amber, Habits sage, Fitness coral, Bikes gold, LAN mint, Atlas blue, Inventory honey, Library mauve, Ledger green, Ikigai rose), a `~/name $` prompt for a title and a chart palette checked for colour blindness. With another theme the plugins keep their own style.
